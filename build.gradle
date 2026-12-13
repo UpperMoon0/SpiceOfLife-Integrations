@@ -46,6 +46,16 @@ minecraft {
     }
 }
 repositories {
+    // ForgeGradle appends its canonical repositories after evaluation; keep them as fallbacks.
+    maven {
+        name = 'ForgeOfficialMirror'
+        url = 'https://maven.creeperhost.net/'
+        metadataSources { gradleMetadata(); mavenPom(); artifact() }
+        content {
+            includeGroupByRegex 'net\\.minecraftforge(\\..*)?'
+            includeGroup 'de.oceanlabs.mcp'
+        }
+    }
     maven { url 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
     maven { url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
     maven { url 'https://maven.blamejared.com'; content { includeGroup 'vazkii.patchouli' } }
