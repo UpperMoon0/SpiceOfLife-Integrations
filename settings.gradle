@@ -1,5 +1,12 @@
 pluginManagement {
     repositories {
+        // Official Forge mirror: https://files.minecraftforge.net/mirrors-2.0.json
+        maven {
+            name = 'ForgeOfficialMirror'
+            url = 'https://maven.creeperhost.net/'
+            metadataSources { gradleMetadata(); mavenPom(); artifact() }
+            content { includeGroupByRegex 'net\\.minecraftforge(\\..*)?' }
+        }
         gradlePluginPortal()
         maven { url 'https://maven.minecraftforge.net/' }
         maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
