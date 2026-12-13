@@ -61,12 +61,14 @@ $homePath = $env:JAVA_HOME_17.Replace([char]92,[char]47)
                             withEnv(['JAVA_HOME=' + env.JAVA_HOME_17, 'PATH+JDK=' + env.JAVA_HOME_17 + '\\bin',
                                      'GRADLE_USER_HOME=' + env.CI_SPICE_CACHE,
                                      'GRADLE_OPTS=-Dorg.gradle.workers.max=1 -Dorg.gradle.jvmargs=-Xmx1024m']) {
+                                nstutToolCache(downloads: env.CI_SPICE_CACHE) {
                                 bat '''@echo off
 call gradlew.bat test build jarJar --no-daemon --max-workers=1 --stacktrace > ci-evidence\\native\\build.log 2>&1
 set "BUILD_RESULT=%ERRORLEVEL%"
 type ci-evidence\\native\\build.log
 exit /b %BUILD_RESULT%
 '''
+                                }
                             }
                         }
                         powershell '''$ErrorActionPreference = 'Stop'
