@@ -60,10 +60,13 @@ $homePath = $env:JAVA_HOME_17.Replace([char]92,[char]47)
                             }
                             withEnv(['JAVA_HOME=' + env.JAVA_HOME_17, 'PATH+JDK=' + env.JAVA_HOME_17 + '\\bin',
                                      'GRADLE_USER_HOME=' + env.CI_SPICE_CACHE,
+                                     // Bound MCP helper heaps; Gradle keeps its explicit 1 GiB heap.
+                                     'JAVA_TOOL_OPTIONS=-Xms128m -Xmx1536m',
                                      'GRADLE_OPTS=-Dorg.gradle.workers.max=1 -Dorg.gradle.jvmargs=-Xmx1024m']) {
                                 nstutToolCache(downloads: env.CI_SPICE_CACHE) {
                                 bat '''@echo off
-call gradlew.bat test build jarJar --no-daemon --max-workers=1 --stacktrace > ci-evidence\\native\\build.log 2>&1
+rem CI needs binary artifacts, so skip Forge source generation and its 4 GiB decompiler.
+call gradlew.bat test build jarJar --no-daemon --max-workers=1 -Dnet.minecraftforge.gradle.repo.sources=false --stacktrace > ci-evidence\\native\\build.log 2>&1
 set "BUILD_RESULT=%ERRORLEVEL%"
 type ci-evidence\\native\\build.log
 exit /b %BUILD_RESULT%
