@@ -67,7 +67,7 @@ repositories {
         content {
             excludeGroupByRegex 'net\\.minecraftforge(\\..*)?'
             excludeGroup 'de.oceanlabs.mcp'
-            excludeGroup 'org.lwjgl'
+            excludeModule 'org.lwjgl', 'lwjgl-freetype'
         }
     }
 }
