@@ -62,6 +62,14 @@ repositories {
     maven { url 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
     maven { url 'https://maven.shedaniel.me'; content { includeGroupByRegex 'me\\.shedaniel.*' } }
     maven { url 'https://repo.spongepowered.org/repository/maven-public/'; content { includeGroup 'org.spongepowered' } }
+    // Resolve standard libraries directly while preserving Forge/MCP and Mojang native routing.
+    mavenCentral {
+        content {
+            excludeGroupByRegex 'net\\.minecraftforge(\\..*)?'
+            excludeGroup 'de.oceanlabs.mcp'
+            excludeModule 'org.lwjgl', 'lwjgl-freetype'
+        }
+    }
 }
 jarJar.enable()
 dependencies {
