@@ -2,7 +2,7 @@
 
 A standalone compatibility addon for **Minecraft 1.20.1 / Forge**, maintained by **UpperMoon0**. It connects Spice of Life Classic's food depletion with native TerraFirmaCraft consumption and Sophisticated feeding upgrades. Upstream mod jars stay unmodified.
 
-**Development status: experimental.** Build, policy-test, and transformed development-server results are recorded in [the validation report](docs/VALIDATION.md). Those checks do not establish packaged-server, client, or full TFG-pack compatibility. Complete the remaining staging checks before using a build in a real world.
+**Development status: experimental.** Test the packaged server, client and full TFG pack in a disposable world before using a build in a real world.
 
 ## Intended behavior
 
@@ -87,7 +87,7 @@ Test reports, when generated, are at `build/reports/tests/test/index.html` and `
 1. Make a disposable staging copy of the pack and world, with separate client and dedicated-server instances. Record the exact dependency versions and original jar checksums.
 2. Build successfully, inspect the packaged addon jar, and add it to the staging `mods/` directories. Keep client and server mod sets aligned for initial testing; server-only compatibility has not been established.
 3. Keep the original Classic, TFC, TFG, Core, and Backpacks jars unchanged. Install each mod's ordinary required dependencies as well.
-4. Run the [validation matrix](docs/VALIDATION.md), including optional integrations absent, individually present, and the complete TFG stack.
+4. Test with optional integrations absent, individually present and in the complete TFG stack.
 5. Retain logs, configuration, checksums, and measured results for the exact commit tested. Treat any failed or unrun row as a remaining validation gap.
 
 This repository does not perform production restarts, mod replacement, world migration, or deployment.

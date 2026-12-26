@@ -45,7 +45,7 @@ A failure can leave a draft for inspection. Do not delete a published release or
 
 ## Validation boundary
 
-The release automation is separately tested with local fixtures and mocked GitHub operations. That does not prove a live GitHub publication occurred. Refer to [VALIDATION.md](VALIDATION.md) for actual execution evidence and the remaining packaged-server, client and full TFG-pack staging checks. The combined development-server profile still uses its documented test-only configuration bootstrap.
+The release automation is separately tested with local fixtures and mocked GitHub operations. That does not prove a live GitHub publication occurred.
 
 ## Existing mod patterns used for comparison
 
